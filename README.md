@@ -1,0 +1,118 @@
+# Palavras Classificadas
+
+Um jogo para treinar **classes gramaticais** da língua portuguesa. Você recebe uma frase, pinta cada palavra com a classe que acha certa (substantivo, verbo, adjetivo…) e confere o resultado, ganhando XP, estrelas e conquistas pelo caminho.
+
+Roda direto no navegador, sem instalar nada e sem servidor.
+
+# Site
+
+O jogo está disponível online em: [https://jhonatanluizc.github.io/palavras-classificadas/](https://jhonatanluizc.github.io/palavras-classificadas/)
+
+## Por que este projeto existe
+
+Eu queria praticar classificação de palavras com **muitas frases diferentes**, e não encontrei algo assim pronto: os exercícios que achei traziam poucas frases, sempre as mesmas, e raramente davam feedback palavra por palavra.
+
+A ideia aqui é ter um **banco grande de frases reais** (hoje, mais de 2.000) sorteadas aleatoriamente, para que dê para praticar à vontade sem decorar as respostas.
+
+## Como funciona
+
+1. Escolha uma classe na paleta de baixo (ou use o atalho do teclado).
+2. Clique nas palavras da frase para pintá-las com essa classe.
+3. Clique em **Conferir** para ver o gabarito: acertos ficam em verde, erros em vermelho com a classe correta e uma explicação.
+4. Vá para a próxima frase e continue.
+
+### Gamificação
+
+- **XP e nível:** 10 XP por palavra acertada, com bônus para frases perfeitas.
+- **Estrelas:** de 0 a 3 por frase, conforme a porcentagem de acertos.
+- **Sequência 🔥:** frases perfeitas seguidas aumentam o bônus.
+- **Dica 💡:** revela uma palavra, que não rende XP.
+- **Conquistas 🏆:** 8 medalhas para desbloquear.
+- **Progresso salvo:** fica no seu navegador (`localStorage`). Ao repetir uma frase, não há XP novamente.
+
+### Atalhos de teclado
+
+| Tecla | Ação |
+|---|---|
+| `1`–`9` e `0` | Escolhe a classe (`0` = Interjeição) |
+| `E` | Borracha |
+| `H` | Dica |
+| `Enter` | Conferir / próxima frase |
+
+## Como rodar
+
+Abra o arquivo `index.html` no navegador. Só isso.
+
+## De onde vêm as frases
+
+Há dois conjuntos de frases:
+
+- **Frases autorais** (`js/data/sentences.curated.js`): poucas, com comentários escritos à mão sobre cada palavra.
+- **Frases do corpus [UD Portuguese-Bosque](https://github.com/UniversalDependencies/UD_Portuguese-Bosque)** (`js/data/sentences.bosque.js`): frases reais, já anotadas por classe gramatical, licença **CC BY-SA 4.0**.
+
+O script `tools/build_corpus.py` converte as anotações do corpus para as 10 classes usadas aqui:
+
+| No corpus | No jogo |
+|---|---|
+| Substantivo e nome próprio | Substantivo |
+| Adjetivo | Adjetivo (ordinal vira Numeral) |
+| Determinante | Artigo ou Pronome |
+| Numeral | Numeral |
+| Pronome | Pronome |
+| Verbo e auxiliar | Verbo |
+| Advérbio | Advérbio |
+| Preposição | Preposição |
+| Conjunção (coordenativa e subordinativa) | Conjunção |
+| Interjeição | Interjeição |
+| Pontuação | Sem marcação |
+
+Para gerar mais (ou menos) frases, é preciso Python 3 e internet:
+
+```bash
+python tools/build_corpus.py 2500
+```
+
+> **Atenção:** a anotação do corpus é automática. Em casos pontuais, a classe pode ser discutível (por exemplo, palavras que mudam de classe conforme o contexto). Se achar algo errado, abra uma issue ou corrija.
+
+**Contrações** (do, na, pelo…) aparecem separadas, como **d|o** (preposição + artigo), para dar para marcar cada parte.
+
+## Estrutura (MVVM)
+
+```
+index.html                  marcação da página
+css/styles.css              visual
+js/
+  data/                     frases (curated + bosque, este gerado pelo script)
+  model/                    regras e dados, sem DOM
+    grammarClasses.js         as 10 classes + borracha
+    sentenceRepository.js     sorteio de frases
+    exercise.js               respostas, dicas e correção
+    player.js                 XP, nível, sequência, conquistas, persistência
+  viewmodel/
+    exerciseViewModel.js    estado da tela e comandos (sem DOM)
+  view/
+    exerciseView.js         desenha o ViewModel e liga os eventos
+  main.js                   conecta as peças
+tools/build_corpus.py       gera o banco de frases
+```
+
+Usa JavaScript puro, sem dependências nem etapa de build. Os scripts são carregados na ordem do `index.html` (e não como módulos ES) para o projeto continuar funcionando ao abrir o arquivo direto, sem servidor.
+
+## Contribuindo e ideias
+
+Estou **aberto a modificações e sugestões** para deixar o projeto melhor e mais completo. Algumas ideias:
+
+- Frases com **comentários didáticos** em mais palavras, não só nas autorais
+- Filtros por **dificuldade** ou por **classe** (ex.: treinar só verbos e advérbios)
+- **Subclassificação** (substantivo próprio/comum, tipos de pronome, conjunção coordenativa/subordinativa…)
+- Revisão das classes de palavras ambíguas no corpus
+- Modo **cronometrado** e ranking
+- Frases de outras fontes (literatura, provas, vestibulares)
+- Mais conquistas, desafios diários e modo escuro/claro
+- Testes automatizados
+
+Qualquer pessoa pode propor mudanças: abra uma issue ou um pull request.
+
+## Créditos
+
+- Corpus: [Universal Dependencies – Portuguese Bosque](https://github.com/UniversalDependencies/UD_Portuguese-Bosque) (CC BY-SA 4.0). As frases do arquivo gerado herdam essa licença.

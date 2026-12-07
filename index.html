@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Palavras Classificadas • Treino de Classes Gramaticais Online</title>
+  <meta name="description" content="Jogo gratuito para treinar classes gramaticais da língua portuguesa: pinte cada palavra da frase (substantivo, verbo, adjetivo, advérbio…) e ganhe XP, estrelas e conquistas. Mais de 2.000 frases reais." />
+  <meta name="keywords" content="classes gramaticais, classificação de palavras, gramática portuguesa, exercícios de português, substantivo, verbo, adjetivo, advérbio, preposição, conjunção, jogo educativo, análise morfológica, classes de palavras, classes gramaticais exercícios, classificar palavras, exercícios de gramática, gramática online, língua portuguesa, português online, português para ENEM, português para vestibular, português para concursos, atividades de português, jogo de gramática, jogo de português, jogo educativo grátis, quiz de português, pintar palavras, morfologia, classificação morfológica, artigo, numeral, pronome, interjeição, palavras variáveis, palavras invariáveis, ensino fundamental, ensino médio, estudar português, treino de gramática, corpus Bosque, Universal Dependencies" />
+  <meta name="author" content="Jhonatan Luiz" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#0b1020" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="canonical" href="https://jhonatanluizc.github.io/palavras-classificadas/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238b5cf6'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='30' font-weight='bold' text-anchor='middle' fill='white'%3EAa%3C/text%3E%3C/svg%3E" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Palavras Classificadas" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Palavras Classificadas • Treino de Classes Gramaticais" />
+  <meta property="og:description" content="Pinte cada palavra com a classe gramatical certa, receba feedback palavra por palavra e ganhe XP e conquistas. Mais de 2.000 frases reais." />
+  <meta property="og:url" content="https://jhonatanluizc.github.io/palavras-classificadas/" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Palavras Classificadas • Treino de Classes Gramaticais" />
+  <meta name="twitter:description" content="Jogo gratuito para treinar classes gramaticais do português com mais de 2.000 frases reais." />
+
+  <!-- Dados estruturados -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Palavras Classificadas",
+    "url": "https://jhonatanluizc.github.io/palavras-classificadas/",
+    "description": "Jogo gratuito para treinar classes gramaticais da língua portuguesa com mais de 2.000 frases reais.",
+    "inLanguage": "pt-BR",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "isAccessibleForFree": true,
+    "audience": { "@type": "EducationalAudience", "educationalRole": "student" },
+    "author": { "@type": "Person", "name": "Jhonatan Luiz", "url": "https://github.com/jhonatanluizc" },
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" }
+  }
+  </script>
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <noscript>Este jogo de classes gramaticais precisa de JavaScript para funcionar. Ative-o no navegador para praticar.</noscript>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">Aa</div>
+        <div>
+          <h1>Palavras Classificadas</h1>
+          <p>Treino de classes gramaticais</p>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat streak" id="streak" title="Frases perfeitas seguidas">
+          <span class="stat-icon">🔥</span><b id="streak-value">0</b>
+        </div>
+        <div class="level" title="Seu nível e XP">
+          <div class="level-badge" id="level-badge">1</div>
+          <div class="xp">
+            <div class="xp-label"><span>Nível <span id="level-text">1</span></span><span id="xp-text">0 / 50 XP</span></div>
+            <div class="xp-track"><div class="xp-fill" id="xp-fill"></div></div>
+          </div>
+        </div>
+        <button class="icon-btn" id="btn-badges" title="Conquistas" aria-label="Conquistas">🏆</button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <section class="card">
+        <div class="stage-head">
+          <div>
+            <h2>Classifique cada palavra</h2>
+            <p class="how">Escolha uma <b>cor</b> na paleta e toque nas palavras para pintá-las.</p>
+          </div>
+          <div class="brush" id="brush" title="Pincel selecionado"></div>
+        </div>
+
+        <div class="progress" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+        <div class="progress-text" id="progress-text"></div>
+
+        <div id="board" class="board"></div>
+
+        <div class="actions">
+          <button class="btn ghost" id="btn-hint" title="Revela uma palavra (ela não rende XP) • H">💡 Dica</button>
+          <button class="btn ghost" id="btn-clear" title="Limpar marcações">🧹 Limpar</button>
+          <button class="btn ghost" id="btn-skip" title="Pular para outra frase">⏭ Pular</button>
+          <button class="btn primary" id="btn-primary">Conferir ✓</button>
+        </div>
+
+        <div id="result" class="result" hidden></div>
+      </section>
+
+      <section class="dock" aria-label="Paleta de classes">
+        <div class="dock-group">
+          <div class="dock-title">Variáveis</div>
+          <div class="chips" id="var-pills"></div>
+        </div>
+        <div class="dock-group">
+          <div class="dock-title">Invariáveis</div>
+          <div class="chips" id="inv-pills"></div>
+        </div>
+        <div class="dock-group">
+          <div class="dock-title">Ferramenta</div>
+          <div class="chips" id="tool-pills"></div>
+        </div>
+      </section>
+
+      <p class="credits">
+        Atalhos: <kbd>1</kbd>–<kbd>9</kbd> e <kbd>0</kbd> escolhem a classe • <kbd>E</kbd> borracha • <kbd>H</kbd> dica • <kbd>Enter</kbd> conferir/próxima.<br />
+        Frases do corpus <a href="https://github.com/UniversalDependencies/UD_Portuguese-Bosque" target="_blank" rel="noopener">UD Portuguese-Bosque</a>
+        (CC BY-SA 4.0), com classes derivadas das anotações. Contrações (do, na…) aparecem separadas: d|o = preposição + artigo.
+      </p>
+    </main>
+  </div>
+
+  <dialog id="badges-dialog" class="dialog">
+    <div class="dialog-head">
+      <h3>🏆 Conquistas</h3>
+      <button class="icon-btn" id="btn-close-badges" aria-label="Fechar">✕</button>
+    </div>
+    <div class="dialog-stats" id="dialog-stats"></div>
+    <div class="badges" id="badges-list"></div>
+  </dialog>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+
+  <!-- Dados -->
+  <script src="js/data/sentences.curated.js"></script>
+  <script src="js/data/sentences.bosque.js"></script>
+  <!-- Model -->
+  <script src="js/model/grammarClasses.js"></script>
+  <script src="js/model/sentenceRepository.js"></script>
+  <script src="js/model/exercise.js"></script>
+  <script src="js/model/player.js"></script>
+  <!-- ViewModel -->
+  <script src="js/viewmodel/exerciseViewModel.js"></script>
+  <!-- View -->
+  <script src="js/view/exerciseView.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
