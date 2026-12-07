@@ -4,27 +4,44 @@ window.App = window.App || {};
 // A lacuna vem entre chaves, com a grafia correta e uma explicação opcional:
 //   {à|Fui a + a escola}   com crase (começa com à/À)
 //   {a|Antes de verbo}     sem crase
-// Cada lacuna vira [palavra, classe, nota, colado, variantes], em que as variantes
-// dão a grafia exibida conforme a escolha do aluno (1 = com crase, 2 = sem crase).
+//   {à/a|Uso facultativo}  aceita as duas grafias
+// Cada lacuna vira [palavra, classe, nota, colado, variantes, classes aceitas].
+// As variantes exibem a grafia conforme a escolha (1 = com crase, 2 = sem crase).
 App.CraseSentenceParser = (function () {
   const WITH_CRASE = 1;
   const WITHOUT_CRASE = 2;
   const PIECE = /\{[^}]+\}|[\p{L}\p{N}][\p{L}\p{N}'’-]*|\S/gu;
 
   function gap(raw, glued) {
-    const [spelling, ...noteParts] = raw.slice(1, -1).split("|");
+    const [spellingText, ...noteParts] = raw.slice(1, -1).split("|");
     const note = noteParts.join("|").trim();
-    const first = spelling[0];
-    const withCrase = first === "à" || first === "À";
-    const upper = first === "À" || first === "A";
-    const plain = (upper ? "A" : "a") + spelling.slice(1);
-    const crased = (upper ? "À" : "à") + spelling.slice(1);
+    const spellings = spellingText.split("/");
+    const forms = spellings.map((spelling) => {
+      const first = spelling[0];
+      const withCrase = first === "à" || first === "À";
+      const upper = first === "À" || first === "A";
+      return {
+        spelling,
+        classId: withCrase ? WITH_CRASE : WITHOUT_CRASE,
+        plain: (upper ? "A" : "a") + spelling.slice(1),
+        crased: (upper ? "À" : "à") + spelling.slice(1)
+      };
+    });
+    if (
+      forms.length > 2 ||
+      forms.some((form) => form.plain !== forms[0].plain) ||
+      (forms.length === 2 && forms[0].classId === forms[1].classId)
+    ) {
+      throw new Error(`Invalid crase alternatives: ${spellingText}`);
+    }
+    const { spelling, classId, plain, crased } = forms[0];
     return [
-      withCrase ? plain : spelling,
-      withCrase ? WITH_CRASE : WITHOUT_CRASE,
+      classId === WITH_CRASE ? plain : spelling,
+      classId,
       note,
       glued,
-      { [WITH_CRASE]: withCrase ? spelling : crased, [WITHOUT_CRASE]: plain }
+      { [WITH_CRASE]: crased, [WITHOUT_CRASE]: plain },
+      [...new Set(forms.map((form) => form.classId))]
     ];
   }
 

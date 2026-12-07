@@ -32,13 +32,14 @@ A ideia aqui é ter um **banco grande de frases reais** (hoje, mais de 2.000) so
 
 ### Treino de crase
 
-Além das classes gramaticais, há uma segunda página, [`crase.html`](crase.html), com mais de 100 frases para decidir se cada **a** leva crase. Em cada lacuna você escolhe **Com crase** ou **Sem crase** (atalhos `1` e `2`); ao conferir, cada erro vem com a regra explicada. A mecânica, o XP e as conquistas são os mesmos, mas o progresso é salvo separadamente.
+Além das classes gramaticais, há uma segunda página, [`crase.html`](crase.html), com mais de 1.000 frases para decidir se cada **a** leva crase. O banco cobre os principais cenários: crase obrigatória, proibida e facultativa, além de casos que dependem do contexto, como **casa**, **terra** e **distância**. Nos casos facultativos, as duas respostas são aceitas. Ao conferir, cada erro vem com a regra explicada. A mecânica, o XP e as conquistas são os mesmos, mas o progresso é salvo separadamente.
 
-As frases ficam em `js/data/sentences.crase.js`, escritas como texto com a lacuna entre chaves e a explicação depois da barra:
+As frases ficam em `js/data/sentences.crase.js`, escritas como texto com a lacuna entre chaves e a explicação depois da barra. Casos facultativos aceitam as duas respostas, com as grafias separadas por `/`:
 
 ```js
 "Fui {à|'Ir' pede 'a' e 'escola' aceita artigo.} escola de bicicleta.",   // com crase
-"Começou {a|Antes de verbo nunca há crase.} chover forte de repente."      // sem crase
+"Começou {a|Antes de verbo nunca há crase.} chover forte de repente.",     // sem crase
+"Entreguei o livro {à/a|Antes de possessivo feminino, o artigo pode ser usado ou omitido.} minha irmã." // facultativa; aceita as duas
 ```
 
 ### Atalhos de teclado
@@ -66,7 +67,7 @@ npm run build:css
 Há dois conjuntos de frases:
 
 - **Frases autorais** (`js/data/sentences.curated.js`): poucas, com comentários escritos à mão sobre cada palavra.
-- **Frases do corpus [UD Portuguese-Bosque](https://github.com/UniversalDependencies/UD_Portuguese-Bosque)** (`js/data/sentences.bosque.js`): frases reais, já anotadas por classe gramatical, licença **CC BY-SA 4.0**.
+- **Frases do corpus [UD Portuguese-Bosque](https://github.com/UniversalDependencies/UD_Portuguese-Bosque)** (`js/data/sentences.bosque.js`): somente a fonte brasileira CETENFolha; frases com erros ortográficos sinalizados são descartadas e algumas grafias pré-Acordo Ortográfico são atualizadas. As anotações gramaticais vêm do corpus, sob licença **CC BY-SA 4.0**.
 
 O script `tools/build_corpus.py` converte as anotações do corpus para as 10 classes usadas aqui:
 

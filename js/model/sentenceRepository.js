@@ -8,8 +8,15 @@ App.SentenceRepository = class SentenceRepository {
     this._sentences = sources.flat().map((raw) => raw.map(SentenceRepository._toToken));
   }
 
-  static _toToken([word, classId, note, glued, variants]) {
-    return { word, classId: classId || null, note: note || "", glued: Boolean(glued), variants: variants || null };
+  static _toToken([word, classId, note, glued, variants, acceptedClassIds]) {
+    return {
+      word,
+      classId: classId || null,
+      note: note || "",
+      glued: Boolean(glued),
+      variants: variants || null,
+      acceptedClassIds: acceptedClassIds || [classId]
+    };
   }
 
   get size() {

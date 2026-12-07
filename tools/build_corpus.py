@@ -1,11 +1,11 @@
-"""Gera js/data/sentences.bosque.js a partir do corpus UD Portuguese-Bosque.
+"""Gera js/data/sentences.bosque.js com frases brasileiras do corpus UD Portuguese-Bosque.
 
 Fonte: https://github.com/UniversalDependencies/UD_Portuguese-Bosque (CC BY-SA 4.0)
+Usa somente a fonte CETENFolha, descarta tokens marcados como erro ortográfico e atualiza grafias antigas mapeadas.
 Uso: python tools/build_corpus.py [quantidade]
 """
 import json
 import random
-import re
 import sys
 import urllib.request
 from pathlib import Path
@@ -14,8 +14,40 @@ BASE = "https://raw.githubusercontent.com/UniversalDependencies/UD_Portuguese-Bo
 SPLITS = ["pt_bosque-ud-train.conllu", "pt_bosque-ud-dev.conllu", "pt_bosque-ud-test.conllu"]
 OUT = Path(__file__).resolve().parent.parent / "js" / "data" / "sentences.bosque.js"
 
-MIN_TOKENS, MAX_TOKENS = 6, 24
+MIN_TOKENS, MAX_TOKENS = 5, 32
 DEFAULT_COUNT = 2000
+MODERN_SPELLINGS = {
+    "idéia": "ideia",
+    "idéias": "ideias",
+    "assembléia": "assembleia",
+    "assembléias": "assembleias",
+    "apóia": "apoia",
+    "apóiam": "apoiam",
+    "apóie": "apoie",
+    "apóiem": "apoiem",
+    "apóio": "apoio",
+    "vôo": "voo",
+    "vôos": "voos",
+    "pára": "para",
+    "pára-quedas": "paraquedas",
+    "heróico": "heroico",
+    "heróica": "heroica",
+    "heróicos": "heroicos",
+    "heróicas": "heroicas",
+    "enjôo": "enjoo",
+    "enjôos": "enjoos",
+}
+
+
+def normalize_form(form):
+    normalized = MODERN_SPELLINGS.get(form.lower())
+    if normalized is None:
+        return form
+    if form.isupper():
+        return normalized.upper()
+    if form[0].isupper():
+        return normalized[0].upper() + normalized[1:]
+    return normalized
 
 
 def parse_feats(raw):
@@ -70,20 +102,29 @@ def classify(upos, feats):
 
 def read_sentences(text):
     for block in text.split("\n\n"):
-        rows = [l for l in block.splitlines() if l and not l.startswith("#")]
+        lines = block.splitlines()
+        source = next(
+            (line.split("=", 1)[1].strip() for line in lines if line.startswith("# source =")),
+            "",
+        )
+        rows = [line for line in lines if line and not line.startswith("#")]
         if rows:
-            yield [r.split("\t") for r in rows]
+            yield source, [row.split("\t") for row in rows]
 
 
 def token_entry(cols):
     _idx, form, lemma, upos, _x, feats = cols[:6]
-    if upos in ("X", "SYM") or re.search(r"\d", form) or form == "_":
+    form = normalize_form(form)
+    feats = parse_feats(feats)
+    if feats.get("Typo") == "Yes":
+        return None
+    if upos == "X" or form == "_":
         return None
     if upos == "SCONJ" and lemma == "de":
         upos = "ADP"  # no Bosque, "de" antes de infinitivo vem como SCONJ
-    if upos == "PUNCT":
+    if upos in ("PUNCT", "SYM"):
         return [form, 0, ""]
-    c, note = classify(upos, parse_feats(cols[5]))
+    c, note = classify(upos, feats)
     return [form, c, note] if c else None
 
 
@@ -120,6 +161,24 @@ def convert(rows):
                 return None
             tokens.extend(pieces)
             pending = None
+    fixed_locutions = {
+        ("à", "primeira", "vista"): (
+            (8, "Preposição."),
+            (4, "Numeral ordinal."),
+            (1, "Substantivo comum."),
+        ),
+        ("à", "medida", "que"): (
+            (8, "Preposição."),
+            (1, "Substantivo comum."),
+            (9, "Conjunção subordinativa."),
+        ),
+    }
+    for index in range(len(tokens) - 2):
+        phrase = tuple(token[0].casefold() for token in tokens[index:index + 3])
+        corrections = fixed_locutions.get(phrase)
+        if corrections:
+            for token, (class_id, note) in zip(tokens[index:index + 3], corrections):
+                token[1:3] = [class_id, note]
     words = [t for t in tokens if t[1]]
     if not MIN_TOKENS <= len(words) <= MAX_TOKENS:
         return None
@@ -135,16 +194,21 @@ def main():
     for name in SPLITS:
         print("Baixando", name)
         text = urllib.request.urlopen(BASE + name).read().decode("utf-8")
-        for rows in read_sentences(text):
+        for source, rows in read_sentences(text):
+            if not source.startswith("CETENFolha"):
+                continue
             tokens = convert(rows)
             if tokens:
                 pool.append(tokens)
+    if len(pool) < count:
+        raise SystemExit(f"Apenas {len(pool)} frases brasileiras elegíveis; foram solicitadas {count}.")
     random.Random(42).shuffle(pool)
     chosen = pool[:count]
     OUT.parent.mkdir(parents=True, exist_ok=True)
     body = ",\n".join(json.dumps(s, ensure_ascii=False, separators=(",", ":")) for s in chosen)
     OUT.write_text(
-        "// Gerado por tools/build_corpus.py a partir do UD Portuguese-Bosque (CC BY-SA 4.0).\n"
+        "// Gerado por tools/build_corpus.py a partir da fonte brasileira CETENFolha do UD Portuguese-Bosque (CC BY-SA 4.0).\n"
+        "// Tokens marcados como erro ortográfico foram excluídos; grafias antigas mapeadas foram atualizadas.\n"
         "// Formato do token: [palavra, classe (0 = pontuação), nota, colado (1 = sem espaço antes)]\n"
         "window.App = window.App || {};\n"
         "App.bosqueSentences = [\n" + body + "\n];\n",

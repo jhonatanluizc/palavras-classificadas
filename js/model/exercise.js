@@ -32,7 +32,7 @@ App.Exercise = class Exercise {
   hint() {
     if (this.checked) return -1;
     const index = this.tokens.findIndex(
-      (t, i) => t.classId !== null && this.answers[i] !== t.classId
+      (t, i) => t.classId !== null && !t.acceptedClassIds.includes(this.answers[i])
     );
     if (index === -1) return -1;
     this.answers[index] = this.tokens[index].classId;
@@ -58,7 +58,7 @@ App.Exercise = class Exercise {
         expected: token.classId,
         note: token.note,
         hinted: this.hinted.has(index),
-        correct: this.answers[index] === token.classId
+        correct: token.acceptedClassIds.includes(this.answers[index])
       });
     });
     return {
