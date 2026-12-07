@@ -41,7 +41,14 @@ A ideia aqui é ter um **banco grande de frases reais** (hoje, mais de 2.000) so
 
 ## Como rodar
 
-Abra o arquivo `index.html` no navegador. Só isso.
+Abra o arquivo `index.html` no navegador. O CSS do Tailwind já está compilado em `css/tailwind.css`, então não é preciso instalar nada para jogar.
+
+Para alterar ou adicionar classes utilitárias do Tailwind, instale as dependências e recompile o CSS:
+
+```bash
+npm install
+npm run build:css
+```
 
 ## De onde vêm as frases
 
@@ -96,7 +103,7 @@ js/
 tools/build_corpus.py       gera o banco de frases
 ```
 
-Usa JavaScript puro, sem dependências nem etapa de build. Os scripts são carregados na ordem do `index.html` (e não como módulos ES) para o projeto continuar funcionando ao abrir o arquivo direto, sem servidor.
+Usa JavaScript puro, sem dependências em tempo de execução. O Tailwind é usado apenas para gerar o CSS; os scripts continuam carregados na ordem do `index.html` (e não como módulos ES), para o projeto funcionar ao abrir o arquivo direto, sem servidor.
 
 ## Contribuindo e ideias
 
