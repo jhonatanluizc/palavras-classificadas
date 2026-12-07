@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Treino de Regência Verbal e Nominal Online • Palavras Classificadas</title>
+  <meta name="description" content="Exercícios de regência verbal e nominal online e gratuitos: escolha a preposição certa em cada frase, receba a regra explicada e ganhe XP, estrelas e conquistas." />
+  <meta name="keywords" content="regência verbal, regência nominal, exercícios de regência, regras de regência, preposição, assistir a, preferir a, obedecer a, transitivo direto, transitivo indireto, regência online, gramática portuguesa, língua portuguesa, português online, português para ENEM, português para vestibular, português para concursos, jogo educativo, quiz de português, exercícios de gramática, treino de gramática" />
+  <meta name="author" content="Jhonatan Luiz" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#0b1020" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="canonical" href="https://jhonatanluizc.github.io/palavras-classificadas/regencia.html" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238b5cf6'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='30' font-weight='bold' text-anchor='middle' fill='white'%3Ea%2Fde%3C/text%3E%3C/svg%3E" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Palavras Classificadas" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Treino de Regência • Palavras Classificadas" />
+  <meta property="og:description" content="Escolha a preposição que cada verbo ou nome pede, veja a regra explicada e ganhe XP e conquistas." />
+  <meta property="og:url" content="https://jhonatanluizc.github.io/palavras-classificadas/regencia.html" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Treino de Regência • Palavras Classificadas" />
+  <meta name="twitter:description" content="Exercícios de regência verbal e nominal online e gratuitos, com a regra explicada em cada frase." />
+
+  <link rel="stylesheet" href="css/tailwind.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <noscript>Este jogo de regência precisa de JavaScript para funcionar. Ative-o no navegador para praticar.</noscript>
+  <div class="app app-govern mx-auto w-full max-w-[1000px]">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">a/de</div>
+        <div>
+          <h1>Palavras Classificadas</h1>
+          <p>Treino de regência</p>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat streak" id="streak" title="Frases perfeitas seguidas">
+          <span class="stat-icon">🔥</span><b id="streak-value">0</b>
+        </div>
+        <div class="level" title="Seu nível e XP">
+          <div class="level-badge" id="level-badge">1</div>
+          <div class="xp">
+            <div class="xp-label"><span>Nível <span id="level-text">1</span></span><span id="xp-text">0 / 50 XP</span></div>
+            <div class="xp-track"><div class="xp-fill" id="xp-fill"></div></div>
+          </div>
+        </div>
+        <button class="icon-btn" id="btn-badges" title="Conquistas" aria-label="Conquistas">🏆</button>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Exercícios">
+      <a class="tab" href="index.html">Classes gramaticais</a>
+      <a class="tab" href="crase.html">Crase</a>
+      <a class="tab" href="pontuacao.html">Pontuação</a>
+      <a class="tab" href="acentuacao.html">Acentuação</a>
+      <a class="tab" href="concordancia.html">Concordância</a>
+      <a class="tab active" href="regencia.html" aria-current="page">Regência</a>
+      <a class="tab" href="colocacao.html">Colocação pronominal</a>
+    </nav>
+
+    <main class="stage">
+      <section class="card">
+        <div class="stage-head">
+          <div>
+            <h2>Complete com a preposição</h2>
+            <p class="how">Escolha uma <b>preposição</b> na paleta e toque em cada <b>___</b> da frase. Se não vai nenhuma, use <b>Sem preposição</b>.</p>
+          </div>
+          <div class="brush" id="brush" title="Pincel selecionado"></div>
+        </div>
+
+        <div class="progress" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+        <div class="progress-text" id="progress-text"></div>
+
+        <div id="board" class="board"></div>
+
+        <div class="actions">
+          <button class="btn ghost" id="btn-hint" title="Revela uma lacuna (ela não rende XP) • H">💡 Dica</button>
+          <button class="btn ghost" id="btn-clear" title="Limpar marcações">🧹 Limpar</button>
+          <button class="btn ghost" id="btn-skip" title="Pular para outra frase">⏭ Pular</button>
+          <button class="btn primary" id="btn-primary">Conferir ✓</button>
+        </div>
+
+        <div id="result" class="result" hidden></div>
+      </section>
+
+      <section class="dock dock-2" aria-label="Paleta de preposições">
+        <div class="dock-group">
+          <div class="dock-title">Escolha</div>
+          <div class="chips" id="var-pills"></div>
+        </div>
+        <div class="dock-group">
+          <div class="dock-title">Ferramenta</div>
+          <div class="chips" id="tool-pills"></div>
+        </div>
+      </section>
+
+      <p class="credits">
+        Atalhos: <kbd>1</kbd>–<kbd>8</kbd> escolhem a preposição • <kbd>E</kbd> borracha • <kbd>H</kbd> dica • <kbd>Enter</kbd> conferir/próxima.<br />
+        Macete: o sentido do verbo muda a preposição (assistir <b>ao</b> filme × assistir o doente). Se o complemento pode virar <b>o, a, os, as</b> (visitei-<b>a</b>), não há preposição.
+        Ao conferir, cada erro traz a regra explicada.
+      </p>
+    </main>
+  </div>
+
+  <dialog id="badges-dialog" class="dialog">
+    <div class="dialog-head">
+      <h3>🏆 Conquistas</h3>
+      <button class="icon-btn" id="btn-close-badges" aria-label="Fechar">✕</button>
+    </div>
+    <div class="dialog-stats" id="dialog-stats"></div>
+    <div class="badges" id="badges-list"></div>
+  </dialog>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+
+  <!-- Model -->
+  <script src="js/model/classCatalog.js"></script>
+  <script src="js/model/governmentClasses.js"></script>
+  <script src="js/model/governmentSentenceParser.js"></script>
+  <script src="js/model/sentenceRepository.js"></script>
+  <script src="js/model/exercise.js"></script>
+  <script src="js/model/player.js"></script>
+  <!-- Dados -->
+  <script src="js/data/sentences.regencia.js"></script>
+  <!-- ViewModel -->
+  <script src="js/viewmodel/exerciseViewModel.js"></script>
+  <!-- View -->
+  <script src="js/view/exerciseView.js"></script>
+  <script src="js/regencia.js"></script>
+</body>
+</html>

@@ -64,11 +64,45 @@ As frases ficam em `js/data/sentences.acentuacao.js`, com a palavra entre chaves
 "A {ideia@3|Em paroxítonas, o ditongo 'ei' não leva mais acento.} foi boa."
 ```
 
+### Treino de concordância
+
+A quinta página, [`concordancia.html`](concordancia.html), traz frases em que você flexiona verbos e adjetivos: singular, plural, masculino, feminino ou **Invariável**. Cobre sujeito composto e posposto, coletivos, verbos impessoais (haver, fazer), partícula **se**, verbo **ser**, adjetivos com mais de um substantivo, palavras como **meio**, **bastante**, **obrigado** e **anexo**, numerais, cores e plurais de compostos. Ao conferir, cada erro vem com a regra explicada, e o progresso é salvo separadamente.
+
+As frases ficam em `js/data/sentences.concordancia.js`. Cada palavra traz a forma-base, as formas possíveis (`S` singular, `P` plural, `M` masculino, `F` feminino, `I` invariável) e a correta marcada com `*`:
+
+```js
+"Os alunos {chegar>S=chegou/P=*chegaram|O verbo concorda com o núcleo do sujeito.} cedo."
+```
+
+### Treino de regência
+
+A sexta página, [`regencia.html`](regencia.html), pede a preposição que o verbo ou o nome exige: **a, de, em, com, para, por, sobre** ou **Sem preposição**. A contração com o artigo é montada sozinha (a + o = **ao**, em + a = **na**, por + o = **pelo**). Cobre regência verbal (assistir **a**, preferir **a**, esquecer-se **de**, visitar sem preposição…) e nominal (medo **de**, aversão **a**, capaz **de**…). Ao conferir, cada erro vem com a regra explicada, e o progresso é salvo separadamente.
+
+As frases ficam em `js/data/sentences.regencia.js`. A lacuna traz a preposição correta e, depois do `+`, o artigo que se junta a ela. `-` é sem preposição, e alternativas aceitas são separadas por `/`:
+
+```js
+"Ontem assisti {a+o|'Assistir' no sentido de ver pede a.} filme.",   // "ao"
+"Visitei {-+a|'Visitar' é transitivo direto.} minha avó.",            // só "a"
+"Informei o cliente {de/sobre+o|Pede de ou sobre.} problema."         // aceita as duas
+```
+
+### Treino de colocação pronominal
+
+A sétima página, [`colocacao.html`](colocacao.html), mostra o verbo com o pronome entre parênteses (por exemplo, `disse (me)`) e você escolhe **próclise** (me disse), **ênclise** (disse-me) ou **mesóclise** (dir-me-ia). Cobre palavras atrativas, verbo no início da frase, imperativo afirmativo, gerúndio, futuro do presente e do pretérito e locuções verbais. Ao conferir, cada erro vem com a regra explicada, e o progresso é salvo separadamente.
+
+As frases ficam em `js/data/sentences.colocacao.js`. A lacuna traz o verbo com o pronome já na posição correta, e a classe é descoberta pela grafia:
+
+```js
+"Ninguém {me disse|Palavra negativa atrai o pronome.} a verdade.",   // próclise
+"{Diga-me|Imperativo afirmativo: ênclise.} a verdade.",               // ênclise
+"{Dar-lhe-ei|Futuro iniciando a frase: mesóclise.} uma resposta."    // mesóclise
+```
+
 ### Atalhos de teclado
 
 | Tecla | Ação |
 |---|---|
-| `1`–`9` e `0` | Escolhe a classe (`0` = Interjeição); na crase, `1`–`2`; na pontuação, `1`–`8`; na acentuação, `1`–`5` |
+| `1`–`9` e `0` | Escolhe a classe (`0` = Interjeição); na crase, `1`–`2`; na pontuação, `1`–`8`; na acentuação e na concordância, `1`–`5`; na regência, `1`–`8`; na colocação pronominal, `1`–`3` |
 | `E` | Borracha |
 | `H` | Dica |
 | `Enter` | Conferir / próxima frase |
@@ -124,6 +158,9 @@ index.html                  marcação da página de classes gramaticais
 crase.html                  marcação da página de crase
 pontuacao.html              marcação da página de pontuação
 acentuacao.html             marcação da página de acentuação
+concordancia.html           marcação da página de concordância
+regencia.html               marcação da página de regência
+colocacao.html              marcação da página de colocação pronominal
 css/styles.css              visual (compartilhado)
 js/
   data/                     frases (curated + bosque, este gerado pelo script; crase escrita à mão)
@@ -136,6 +173,12 @@ js/
     punctuationSentenceParser.js  converte frases de pontuação escritas em texto em tokens
     accentClasses.js          agudo, circunflexo, til, cedilha e "sem acento"
     accentSentenceParser.js   converte frases de acentuação escritas em texto em tokens
+    agreementClasses.js       singular, plural, masculino, feminino e invariável
+    agreementSentenceParser.js  converte frases de concordância escritas em texto em tokens
+    governmentClasses.js      as preposições e "sem preposição"
+    governmentSentenceParser.js converte frases de regência em tokens (monta as contrações)
+    placementClasses.js       próclise, ênclise e mesóclise
+    placementSentenceParser.js  converte frases de colocação pronominal em tokens
     sentenceRepository.js     sorteio de frases
     exercise.js               respostas, dicas e correção
     player.js                 XP, nível, sequência, conquistas, persistência
@@ -147,6 +190,9 @@ js/
   crase.js                  conecta as peças (crase)
   pontuacao.js              conecta as peças (pontuação)
   acentuacao.js             conecta as peças (acentuação)
+  concordancia.js           conecta as peças (concordância)
+  regencia.js               conecta as peças (regência)
+  colocacao.js              conecta as peças (colocação pronominal)
 tools/build_corpus.py       gera o banco de frases
 ```
 

@@ -243,9 +243,12 @@ kbd {
 .app-punct .token .word { font-size: 1.35rem; font-weight: 800; }
 .app-punct .token:is(.c1, .c2, .c3, .c4, .c5, .c6, .c7, .c8) { border-style: solid; }
 
-/* Acentuação: a palavra fica tracejada até receber uma escolha */
-.app-accent .token { border-style: dashed; }
-.app-accent .token:is(.c1, .c2, .c3, .c4, .c5) { border-style: solid; }
+/* Acentuação, concordância, regência e colocação: a palavra fica tracejada até receber uma escolha */
+.app-accent .token, .app-agree .token, .app-govern .token, .app-place .token { border-style: dashed; }
+.app-accent .token:is(.c1, .c2, .c3, .c4, .c5, .c6, .c7, .c8),
+.app-agree .token:is(.c1, .c2, .c3, .c4, .c5, .c6, .c7, .c8),
+.app-govern .token:is(.c1, .c2, .c3, .c4, .c5, .c6, .c7, .c8),
+.app-place .token:is(.c1, .c2, .c3, .c4, .c5, .c6, .c7, .c8) { border-style: solid; }
 
 /* ---------- Ações ---------- */
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
