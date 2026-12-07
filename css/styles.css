@@ -75,7 +75,7 @@ kbd {
 
 .stats { display: flex; align-items: center; gap: 12px; }
 
-.tabs { display: flex; gap: 8px; margin-bottom: 18px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
 .tab {
   padding: 8px 16px;
   border-radius: 999px;
@@ -237,6 +237,15 @@ kbd {
 .plain { align-self: flex-start; padding: 9px 0; font-size: 1.2rem; color: var(--text); }
 .plain + .punct { margin-left: -8px; }
 .punct.open + .plain { margin-left: -8px; }
+
+/* Pontuação: cada posição é uma lacuna tracejada, que vira o sinal ao ser marcada */
+.app-punct .token { min-width: 46px; justify-content: center; border-style: dashed; }
+.app-punct .token .word { font-size: 1.35rem; font-weight: 800; }
+.app-punct .token:is(.c1, .c2, .c3, .c4, .c5, .c6, .c7, .c8) { border-style: solid; }
+
+/* Acentuação: a palavra fica tracejada até receber uma escolha */
+.app-accent .token { border-style: dashed; }
+.app-accent .token:is(.c1, .c2, .c3, .c4, .c5) { border-style: solid; }
 
 /* ---------- Ações ---------- */
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }

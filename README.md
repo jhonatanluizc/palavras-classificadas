@@ -42,11 +42,33 @@ As frases ficam em `js/data/sentences.crase.js`, escritas como texto com a lacun
 "Entreguei o livro {à/a|Antes de possessivo feminino, o artigo pode ser usado ou omitido.} minha irmã." // facultativa; aceita as duas
 ```
 
+### Treino de pontuação
+
+A terceira página, [`pontuacao.html`](pontuacao.html), traz frases em que você decide o que vai em cada posição marcada com **·**: vírgula, ponto e vírgula, dois-pontos, ponto final, interrogação, exclamação, reticências ou **Sem sinal** (por exemplo, entre sujeito e verbo). Cobre vocativo, aposto, enumeração, adjunto adverbial deslocado, conjunções, orações adjetivas restritivas e explicativas, pergunta direta e indireta, entre outros casos. Ao conferir, cada erro vem com a regra explicada, e o progresso é salvo separadamente.
+
+As frases ficam em `js/data/sentences.pontuacao.js`, escritas como texto com cada posição entre chaves, colada à palavra anterior, e a explicação depois da barra. `_` significa sem sinal, e alternativas aceitas são separadas por `/`. O ponto final que encerra a frase já vem pronto na tela; só os demais sinais são decisão sua:
+
+```js
+"Pedro{,|O vocativo é separado por vírgula.} você já fez a lição{?|Pergunta direta termina em interrogação.}",
+"A menina{_|Não se separa o sujeito do verbo por vírgula.} comprou um livro{.|}"
+```
+
+### Treino de acentuação
+
+A quarta página, [`acentuacao.html`](acentuacao.html), mostra palavras sem acento e você escolhe qual sinal cada uma leva: agudo, circunflexo, til, cedilha ou **Sem acento**. Cobre oxítonas, paroxítonas, proparoxítonas, hiatos, ditongos abertos, monossílabos tônicos, acento diferencial (pôr/por, têm/tem) e as mudanças do Acordo Ortográfico de 2009 (ideia, voo, leem…). Ao conferir, cada erro vem com a regra explicada, e o progresso é salvo separadamente.
+
+As frases ficam em `js/data/sentences.acentuacao.js`, com a palavra entre chaves já escrita corretamente: o sinal é descoberto pela própria grafia. Palavras sem acento usam `@n` para indicar a letra (1, 2, 3…) onde o aluno poderia errar. Se a palavra tem cedilha e outro sinal (ação, açúcar), a cedilha já vem pronta:
+
+```js
+"Ele tomou um {café|Oxítona terminada em 'e' leva acento agudo.} sem {açúcar|Paroxítona terminada em 'r' leva acento.}.",
+"A {ideia@3|Em paroxítonas, o ditongo 'ei' não leva mais acento.} foi boa."
+```
+
 ### Atalhos de teclado
 
 | Tecla | Ação |
 |---|---|
-| `1`–`9` e `0` | Escolhe a classe (`0` = Interjeição) |
+| `1`–`9` e `0` | Escolhe a classe (`0` = Interjeição); na crase, `1`–`2`; na pontuação, `1`–`8`; na acentuação, `1`–`5` |
 | `E` | Borracha |
 | `H` | Dica |
 | `Enter` | Conferir / próxima frase |
@@ -100,6 +122,8 @@ python tools/build_corpus.py 2500
 ```
 index.html                  marcação da página de classes gramaticais
 crase.html                  marcação da página de crase
+pontuacao.html              marcação da página de pontuação
+acentuacao.html             marcação da página de acentuação
 css/styles.css              visual (compartilhado)
 js/
   data/                     frases (curated + bosque, este gerado pelo script; crase escrita à mão)
@@ -108,6 +132,10 @@ js/
     grammarClasses.js         as 10 classes gramaticais
     craseClasses.js           "com crase" e "sem crase"
     craseSentenceParser.js    converte frases de crase escritas em texto em tokens
+    punctuationClasses.js     os 7 sinais de pontuação e "sem sinal"
+    punctuationSentenceParser.js  converte frases de pontuação escritas em texto em tokens
+    accentClasses.js          agudo, circunflexo, til, cedilha e "sem acento"
+    accentSentenceParser.js   converte frases de acentuação escritas em texto em tokens
     sentenceRepository.js     sorteio de frases
     exercise.js               respostas, dicas e correção
     player.js                 XP, nível, sequência, conquistas, persistência
@@ -117,6 +145,8 @@ js/
     exerciseView.js         desenha o ViewModel e liga os eventos
   main.js                   conecta as peças (classes gramaticais)
   crase.js                  conecta as peças (crase)
+  pontuacao.js              conecta as peças (pontuação)
+  acentuacao.js             conecta as peças (acentuação)
 tools/build_corpus.py       gera o banco de frases
 ```
 

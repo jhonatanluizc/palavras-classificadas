@@ -92,8 +92,10 @@ App.ExerciseViewModel = class ExerciseViewModel {
       .filter((r) => !r.correct)
       .map((r) => {
         const token = this._exercise.tokens[r.index];
+        const shown = (token.variants && token.variants[r.expected]) || r.word;
+        const before = this.classes.contextual && r.index > 0 ? this._exercise.tokens[r.index - 1].word : "";
         return {
-          word: (token.variants && token.variants[r.expected]) || r.word,
+          word: before ? `${before} ${shown}` : shown,
           chosenLabel: r.chosen ? this.classes.get(r.chosen).label : "Sem marcação",
           expected: this.classes.get(r.expected),
           note: r.note
