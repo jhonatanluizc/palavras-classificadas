@@ -30,6 +30,17 @@ A ideia aqui é ter um **banco grande de frases reais** (hoje, mais de 2.000) so
 - **Conquistas 🏆:** 8 medalhas para desbloquear.
 - **Progresso salvo:** fica no seu navegador (`localStorage`). Ao repetir uma frase, não há XP novamente.
 
+### Treino de crase
+
+Além das classes gramaticais, há uma segunda página, [`crase.html`](crase.html), com mais de 100 frases para decidir se cada **a** leva crase. Em cada lacuna você escolhe **Com crase** ou **Sem crase** (atalhos `1` e `2`); ao conferir, cada erro vem com a regra explicada. A mecânica, o XP e as conquistas são os mesmos, mas o progresso é salvo separadamente.
+
+As frases ficam em `js/data/sentences.crase.js`, escritas como texto com a lacuna entre chaves e a explicação depois da barra:
+
+```js
+"Fui {à|'Ir' pede 'a' e 'escola' aceita artigo.} escola de bicicleta.",   // com crase
+"Começou {a|Antes de verbo nunca há crase.} chover forte de repente."      // sem crase
+```
+
 ### Atalhos de teclado
 
 | Tecla | Ação |
@@ -86,12 +97,16 @@ python tools/build_corpus.py 2500
 ## Estrutura (MVVM)
 
 ```
-index.html                  marcação da página
-css/styles.css              visual
+index.html                  marcação da página de classes gramaticais
+crase.html                  marcação da página de crase
+css/styles.css              visual (compartilhado)
 js/
-  data/                     frases (curated + bosque, este gerado pelo script)
+  data/                     frases (curated + bosque, este gerado pelo script; crase escrita à mão)
   model/                    regras e dados, sem DOM
-    grammarClasses.js         as 10 classes + borracha
+    classCatalog.js           fábrica de catálogos de classes (paleta + borracha)
+    grammarClasses.js         as 10 classes gramaticais
+    craseClasses.js           "com crase" e "sem crase"
+    craseSentenceParser.js    converte frases de crase escritas em texto em tokens
     sentenceRepository.js     sorteio de frases
     exercise.js               respostas, dicas e correção
     player.js                 XP, nível, sequência, conquistas, persistência
@@ -99,7 +114,8 @@ js/
     exerciseViewModel.js    estado da tela e comandos (sem DOM)
   view/
     exerciseView.js         desenha o ViewModel e liga os eventos
-  main.js                   conecta as peças
+  main.js                   conecta as peças (classes gramaticais)
+  crase.js                  conecta as peças (crase)
 tools/build_corpus.py       gera o banco de frases
 ```
 

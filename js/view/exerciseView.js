@@ -54,14 +54,15 @@ App.ExerciseView = class ExerciseView {
   }
 
   _buildPalette() {
-    App.GrammarClasses.list().forEach((info) => {
+    const classes = this._vm.classes;
+    classes.list().forEach((info) => {
       const chip = this._el("button", `chip ${info.cssClass}`);
       chip.type = "button";
       chip.title = info.hint;
       chip.append(this._el("kbd", "", info.key), this._el("span", "", info.label));
       chip.onclick = () => this._vm.selectClass(info.id);
       this._chips.set(info.id, chip);
-      const group = info.id === App.GrammarClasses.ERASER_ID ? this._els.toolPills : info.variable ? this._els.varPills : this._els.invPills;
+      const group = info.id === classes.ERASER_ID ? this._els.toolPills : info.variable ? this._els.varPills : this._els.invPills;
       group.appendChild(chip);
     });
   }
@@ -76,7 +77,7 @@ App.ExerciseView = class ExerciseView {
       return;
     }
     if (key.toLowerCase() === "h") return this._vm.useHint();
-    const info = key.length === 1 && App.GrammarClasses.byKey(key);
+    const info = key.length === 1 && this._vm.classes.byKey(key);
     if (info) this._vm.selectClass(info.id);
   }
 
@@ -87,14 +88,14 @@ App.ExerciseView = class ExerciseView {
     this._chips.forEach((chip, id) => chip.classList.toggle("active", id === vm.selectedClassId));
     const brush = vm.selectedClass;
     els.brush.className = `brush ${brush.cssClass}`;
-    els.brush.textContent = brush.id === App.GrammarClasses.ERASER_ID ? "🧽 Borracha" : `🖌 ${brush.label}`;
+    els.brush.textContent = brush.id === vm.classes.ERASER_ID ? "🧽 Borracha" : `🖌 ${brush.label}`;
 
     this._renderPlayer(event);
     this._renderBoard();
 
     const progress = vm.progress;
     els.progressFill.style.width = `${progress.percent}%`;
-    els.progressText.textContent = `${progress.marked} de ${progress.total} palavras marcadas`;
+    els.progressText.textContent = `${progress.marked} de ${progress.total} ${vm.classes.unit} marcadas`;
 
     els.primary.textContent = vm.checked ? "Próxima frase →" : "Conferir ✓";
     els.primary.disabled = !vm.checked && !vm.canCheck;
@@ -124,6 +125,7 @@ App.ExerciseView = class ExerciseView {
     const board = this._els.board;
     board.replaceChildren();
     const OPENING = new Set(["«", "“", "(", "¿", "¡"]);
+    const PUNCTUATION = /^[^\p{L}\p{N}]+$/u;
     let chunk = null; // palavra + pontuação/contração coladas: nunca quebram em linhas diferentes
     let pendingOpen = [];
 
@@ -136,6 +138,12 @@ App.ExerciseView = class ExerciseView {
 
     this._vm.tokens.forEach((t) => {
       if (!t.markable) {
+        // Palavra sem marcação (ex.: o contexto da frase de crase) vira texto comum.
+        if (!PUNCTUATION.test(t.word)) {
+          if (!t.glued || !chunk) startChunk();
+          chunk.appendChild(this._el("span", "plain", t.word));
+          return;
+        }
         const punct = this._el("span", "punct", t.word);
         if (OPENING.has(t.word)) {
           punct.classList.add("open");
@@ -209,7 +217,7 @@ App.ExerciseView = class ExerciseView {
         );
         list.appendChild(li);
       });
-      box.append(this._el("div", "errors-title", "Revise estas palavras:"), list);
+      box.append(this._el("div", "errors-title", `Revise estas ${this._vm.classes.unit}:`), list);
     }
   }
 

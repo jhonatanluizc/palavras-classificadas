@@ -75,6 +75,20 @@ kbd {
 
 .stats { display: flex; align-items: center; gap: 12px; }
 
+.tabs { display: flex; gap: 8px; margin-bottom: 18px; }
+.tab {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: var(--card);
+  color: var(--muted);
+  font-size: 0.9rem; font-weight: 700;
+  text-decoration: none;
+  transition: 0.15s;
+}
+.tab:hover { background: rgba(255, 255, 255, 0.14); color: var(--text); }
+.tab.active { border-color: transparent; color: #fff; background: linear-gradient(135deg, var(--accent), #6366f1); }
+
 .stat {
   display: flex; align-items: center; gap: 6px;
   padding: 8px 14px;
@@ -220,6 +234,9 @@ kbd {
 .chunk { display: inline-flex; align-items: flex-start; flex-wrap: nowrap; gap: 8px; }
 .punct { align-self: flex-start; padding: 9px 0; font-size: 1.2rem; color: var(--muted); margin-left: -4px; }
 .punct.open { margin-left: 0; margin-right: -4px; }
+.plain { align-self: flex-start; padding: 9px 0; font-size: 1.2rem; color: var(--text); }
+.plain + .punct { margin-left: -8px; }
+.punct.open + .plain { margin-left: -8px; }
 
 /* ---------- Ações ---------- */
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
@@ -295,6 +312,7 @@ kbd {
   box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
 }
 .dock-title { margin-bottom: 8px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.dock-2 { grid-template-columns: 1fr auto; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 
 .chip {
@@ -387,6 +405,8 @@ kbd {
 @media (max-width: 720px) {
   body { background-attachment: scroll; }
   .app { padding: 12px 12px calc(300px + env(safe-area-inset-bottom, 0px)); }
+  .app.app-compact-dock { padding-bottom: calc(140px + env(safe-area-inset-bottom, 0px)); }
+  .tabs { margin-bottom: 14px; }
   .topbar { gap: 10px; margin-bottom: 14px; }
   .brand { gap: 10px; }
   .brand h1 { font-size: 1.15rem; }

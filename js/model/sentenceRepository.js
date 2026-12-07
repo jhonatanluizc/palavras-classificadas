@@ -1,14 +1,15 @@
 window.App = window.App || {};
 
 // Model: acesso às frases. Aceita várias fontes no formato
-// [palavra, classe (0 = pontuação), nota, colado].
+// [palavra, classe (0 = sem marcação), nota, colado, variantes].
+// "variantes" (opcional) mapeia classe → grafia exibida quando o aluno escolhe aquela classe.
 App.SentenceRepository = class SentenceRepository {
   constructor(sources) {
     this._sentences = sources.flat().map((raw) => raw.map(SentenceRepository._toToken));
   }
 
-  static _toToken([word, classId, note, glued]) {
-    return { word, classId: classId || null, note: note || "", glued: Boolean(glued) };
+  static _toToken([word, classId, note, glued, variants]) {
+    return { word, classId: classId || null, note: note || "", glued: Boolean(glued), variants: variants || null };
   }
 
   get size() {

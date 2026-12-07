@@ -2,14 +2,15 @@ window.App = window.App || {};
 
 // ViewModel: estado da tela e comandos. Não conhece o DOM.
 App.ExerciseViewModel = class ExerciseViewModel {
-  constructor(repository, player) {
+  constructor(repository, player, classes = App.GrammarClasses) {
     this._repository = repository;
     this._player = player;
+    this.classes = classes;
     this._listeners = [];
     this._sentenceIndex = -1;
     this._exercise = null;
     this._lastMarked = -1;
-    this.selectedClassId = App.GrammarClasses.DEFAULT_ID;
+    this.selectedClassId = classes.DEFAULT_ID;
     this.result = null;
     this.reward = null;
   }
@@ -36,13 +37,13 @@ App.ExerciseViewModel = class ExerciseViewModel {
       else if (this._exercise.hinted.has(index)) status = "hinted";
       return {
         index,
-        word: token.word,
+        word: (chosen && token.variants && token.variants[chosen]) || token.word,
         glued: token.glued,
         markable: this._exercise.isMarkable(index),
-        cssClass: chosen ? App.GrammarClasses.get(chosen).cssClass : "",
+        cssClass: chosen ? this.classes.get(chosen).cssClass : "",
         justMarked: index === this._lastMarked,
         status,
-        expected: verdict && status === "wrong" ? App.GrammarClasses.get(verdict.expected) : null,
+        expected: verdict && status === "wrong" ? this.classes.get(verdict.expected) : null,
         note: verdict ? verdict.note : ""
       };
     });
@@ -55,7 +56,7 @@ App.ExerciseViewModel = class ExerciseViewModel {
   }
 
   get selectedClass() {
-    return App.GrammarClasses.get(this.selectedClassId);
+    return this.classes.get(this.selectedClassId);
   }
 
   get canCheck() {
@@ -89,12 +90,15 @@ App.ExerciseViewModel = class ExerciseViewModel {
     if (!this.result) return null;
     const errors = this.result.results
       .filter((r) => !r.correct)
-      .map((r) => ({
-        word: r.word,
-        chosenLabel: r.chosen ? App.GrammarClasses.get(r.chosen).label : "Sem marcação",
-        expected: App.GrammarClasses.get(r.expected),
-        note: r.note
-      }));
+      .map((r) => {
+        const token = this._exercise.tokens[r.index];
+        return {
+          word: (token.variants && token.variants[r.expected]) || r.word,
+          chosenLabel: r.chosen ? this.classes.get(r.chosen).label : "Sem marcação",
+          expected: this.classes.get(r.expected),
+          note: r.note
+        };
+      });
     const stars = this.reward ? this.reward.stars : this._starsFor(this.result);
     return {
       hits: this.result.hits,
